@@ -6,13 +6,12 @@ Personal QMK keymaps for Rafael's keyboards.
 
 ```
 crkbd/
-└── rev1/
-    └── keymaps/
-        └── rafael/
-            ├── keymap.c
-            ├── config.h
-            ├── rules.mk
-            └── glcdfont.c
+└── keymaps/
+    └── rafael/
+        ├── keymap.c
+        ├── config.h
+        ├── rules.mk
+        └── glcdfont.c
 
 bm40hsrgb/
 └── keymaps/
@@ -38,7 +37,7 @@ git clone https://github.com/rafaelameijeiras/rafael-keymaps.git
 
 # 3. Create symlinks inside qmk_firmware where QMK expects them
 cd qmk_firmware
-ln -s "$(pwd)/../rafael-keymaps/crkbd/rev1/keymaps/rafael" keyboards/crkbd/rev1/keymaps/rafael
+ln -s "$(pwd)/../rafael-keymaps/crkbd/keymaps/rafael" keyboards/crkbd/keymaps/rafael
 ln -s "$(pwd)/../rafael-keymaps/bm40hsrgb/keymaps/Rafael" keyboards/kprepublic/bm40hsrgb/keymaps/Rafael
 ```
 
@@ -80,7 +79,7 @@ git clone https://github.com/rafaelameijeiras/rafael-keymaps.git
 
 # Create symlinks
 cd qmk_firmware
-ln -s "$(pwd)/../rafael-keymaps/crkbd/rev1/keymaps/rafael" keyboards/crkbd/rev1/keymaps/rafael
+ln -s "$(pwd)/../rafael-keymaps/crkbd/keymaps/rafael" keyboards/crkbd/keymaps/rafael
 ln -s "$(pwd)/../rafael-keymaps/bm40hsrgb/keymaps/Rafael" keyboards/kprepublic/bm40hsrgb/keymaps/Rafael
 ```
 
