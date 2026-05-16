@@ -54,8 +54,6 @@ enum {
     TD_ALT,
 };
 
-KC_LGUI, KC_LALT, KC_LSFT, KC_LCTL
-
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [_QWERTY] = LAYOUT_split_3x6_3(
     TABNUM        , KC_Q  , KC_W  , KC_E   ,  KC_R   ,  KC_T  ,                KC_Y,  KC_U   , KC_I    , KC_O   , KC_P     , KC_BSPC,
