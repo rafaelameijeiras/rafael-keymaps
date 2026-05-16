@@ -21,24 +21,29 @@ bm40hsrgb/
         └── readme.md
 ```
 
-The directory structure mirrors the QMK firmware tree so it can be used as a git submodule.
+The directory structure mirrors the QMK firmware tree so it can be linked directly.
 
 ## Usage
 
 ### Setup (first time on a machine)
 
 ```bash
-# Clone QMK firmware
+# 1. Clone QMK firmware
 git clone https://github.com/qmk/qmk_firmware.git
 cd qmk_firmware
 
-# Add keymaps as submodules
-git submodule add https://github.com/rafaelameijeiras/rafael-keymaps.git keyboards/crkbd/rev1/keymaps/rafael
-git submodule add https://github.com/rafaelameijeiras/rafael-keymaps.git keyboards/kprepublic/bm40hsrgb/keymaps/Rafael
+# 2. Clone keymaps repo outside of qmk_firmware
+cd ..
+git clone https://github.com/rafaelameijeiras/rafael-keymaps.git
 
-# Initialize submodules
-git submodule update --init --recursive
+# 3. Create symlinks inside qmk_firmware where QMK expects them
+cd qmk_firmware
+ln -s "$(pwd)/../rafael-keymaps/crkbd/rev1/keymaps/rafael" keyboards/crkbd/rev1/keymaps/rafael
+ln -s "$(pwd)/../rafael-keymaps/bm40hsrgb/keymaps/Rafael" keyboards/kprepublic/bm40hsrgb/keymaps/Rafael
 ```
+
+> **Why symlinks instead of submodules?**
+> Since this repo contains multiple keymaps for different keyboards, using `git submodule` would clone the entire repo into each path, nesting the files incorrectly. Symlinks point QMK directly to the right folder without duplication or nesting issues.
 
 ### Compile
 
@@ -53,40 +58,30 @@ qmk compile -kb kprepublic/bm40hsrgb -km Rafael
 ### Update keymaps
 
 ```bash
-cd keyboards/crkbd/rev1/keymaps/rafael
+cd ../rafael-keymaps
 git pull
-cd ../../../../../
-
-cd keyboards/kprepublic/bm40hsrgb/keymaps/Rafael
-git pull
-cd ../../../../../
-
-git add keyboards/
-git commit -m "update keymaps"
 ```
+
+That's it — the symlinks automatically reflect the changes.
 
 ### Update QMK firmware
 
 ```bash
-# Update main QMK repo
+cd qmk_firmware
 git pull origin main
-
-# Rebase submodules onto new QMK base
-git submodule update --remote --merge
-git add keyboards/
-git commit -m "update qmk + keymaps"
 ```
 
-### Clone with keymaps (another machine)
+### Setup on another machine
 
 ```bash
-git clone --recurse-submodules https://github.com/qmk/qmk_firmware.git
-```
+# Clone both repos
+git clone https://github.com/qmk/qmk_firmware.git
+git clone https://github.com/rafaelameijeiras/rafael-keymaps.git
 
-Or if you already cloned without submodules:
-
-```bash
-git submodule update --init --recursive
+# Create symlinks
+cd qmk_firmware
+ln -s "$(pwd)/../rafael-keymaps/crkbd/rev1/keymaps/rafael" keyboards/crkbd/rev1/keymaps/rafael
+ln -s "$(pwd)/../rafael-keymaps/bm40hsrgb/keymaps/Rafael" keyboards/kprepublic/bm40hsrgb/keymaps/Rafael
 ```
 
 ## Keyboards
