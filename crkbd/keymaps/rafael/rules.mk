@@ -8,4 +8,4 @@ LTO_ENABLE         = yes
 EXTRAKEY_ENABLE 	= yes 
 TAP_DANCE_ENABLE 	= yes
 LTO_ENABLE      	= yes
-VIA_ENABLE          = no         # Enable VIA
+VIA_ENABLE          = yes        # Enable VIA

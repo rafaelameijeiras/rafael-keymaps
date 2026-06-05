@@ -60,7 +60,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     LCTL_T(KC_ESC), LTDGUI, LTDALT, LTDSHIT,  LTDCTRL,  KC_G  ,                KC_H,  RTDCTRL, RTDSHIT , RTDALT , RTDGUI   , KC_ENT,
     TD(TD_CAPLOCK), KC_Z  , KC_X  , KC_C   ,  KC_V   ,  KC_B  ,                KC_N,  KC_M   , KC_COMM , KC_DOT , KC_SLSH  , KC_RSFT,
 
-                                          KC_LGUI,LOWER, MEH_T(KC_ENT),     SPCMOV , RAISE, TD(TD_ALT)
+                                          KC_MEH,LOWER, LGUI_T(KC_ENT),      SPCMOV , RAISE, TD(TD_ALT)
   ),
 
   [_LOWER] = LAYOUT_split_3x6_3(
@@ -68,7 +68,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     _______ , KC_LGUI , KC_LALT   , KC_LSFT    , KC_LCTL   , _______,                  KC_BSLS , KC_MINS , KC_EQL  ,KC_LBRC  , KC_RBRC , KC_QUOT,
     _______ , _______ , LCTL(KC_X), LCTL(KC_C) , LCTL(KC_V), _______,                  _______ , _______ , _______ , _______ , _______ , _______,
 
-                                      KC_LGUI, LOWER   , MEH_T(KC_ENT),     SPCMOV , RAISE , TD(TD_ALT)
+                                      KC_MEH,LOWER, LGUI_T(KC_ENT),     SPCMOV , RAISE , TD(TD_ALT)
   ),
 
   [_RAISE] = LAYOUT_split_3x6_3(
@@ -76,7 +76,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     _______ , KC_LGUI , KC_LALT   , KC_LSFT    , KC_LCTL   , _______,                  KC_PIPE , KC_UNDS , KC_PLUS , KC_LCBR , KC_RCBR , KC_DQUO ,
     _______ , _______ , LCTL(KC_X), LCTL(KC_C) , LCTL(KC_V), _______,                  _______ , _______ , _______ , _______ , _______ , _______ ,
 
-                                      KC_LGUI, LOWER   , MEH_T(KC_ENT),     SPCMOV , RAISE , TD(TD_ALT)
+                                      KC_MEH,LOWER, LGUI_T(KC_ENT),     SPCMOV , RAISE , TD(TD_ALT)
   ),
 
   [_ADJUST] = LAYOUT_split_3x6_3(
@@ -85,7 +85,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     XXXXXXX , XXXXXXX , RM_HUED , RM_VALD , MS_BTN1 , MS_BTN2,                  MS_LEFT , MS_DOWN , MS_UP   , MS_RGHT, XXXXXXX , XXXXXXX ,
     XXXXXXX , RM_TOGG , RM_NEXT , RM_SATU , RM_SATD , MS_BTN3,                  MS_ACL0 , MS_ACL1 , MS_ACL2 , _______ , XXXXXXX , XXXXXXX , 
 
-                                      KC_LGUI, LOWER   , MEH_T(KC_ENT),     SPCMOV , RAISE , TD(TD_ALT)
+                                      KC_MEH,LOWER, LGUI_T(KC_ENT),     SPCMOV , RAISE , TD(TD_ALT)
   ),
 
   [_NUM] = LAYOUT_split_3x6_3(
@@ -94,16 +94,16 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     _______ , KC_F6   , KC_F7   , KC_F8   , KC_F9   , KC_F10  ,                KC_DOT  , KC_4    , KC_5    , KC_6    , KC_PMNS , _______  ,
     _______ , XXXXXXX , XXXXXXX , XXXXXXX , KC_F11  , KC_F12  ,                KC_0    , KC_1    , KC_2    , KC_3    , KC_SLSH , _______  ,
 
-                                      KC_LGUI, LOWER   , MEH_T(KC_ENT),     SPCMOV , RAISE , TD(TD_ALT)
+                                      KC_MEH,LOWER, LGUI_T(KC_ENT),     SPCMOV , RAISE , TD(TD_ALT)
   ),
 
   [_MOV] = LAYOUT_split_3x6_3(
 
-    XXXXXXX , XXXXXXX , XXXXXXX , XXXXXXX , XXXXXXX  , XXXXXXX,                KC_INS   , KC_PGDN , KC_PGUP , XXXXXXX  , S(KC_INS) , KC_PSCR,
-    XXXXXXX , KC_LGUI , KC_LALT , KC_LSFT , KC_LCTL  , XXXXXXX,                KC_LEFT  , KC_DOWN , KC_UP   , KC_RIGHT , KC_DEL    , _______ ,
-    KC_CAPS , XXXXXXX , XXXXXXX , XXXXXXX , XXXXXXX  , XXXXXXX,                KC_HOME  , KC_PGDN , KC_PGUP , KC_END   , XXXXXXX   , _______,  
+    XXXXXXX , XXXXXXX    , XXXXXXX   , XXXXXXX    , XXXXXXX    , XXXXXXX,                KC_INS   , KC_PGDN , KC_PGUP , XXXXXXX  , S(KC_INS) , KC_PSCR,
+    XXXXXXX , KC_LGUI    , KC_LALT   , KC_LSFT    , KC_LCTL    , XXXXXXX,                KC_LEFT  , KC_DOWN , KC_UP   , KC_RIGHT , KC_DEL    , _______ ,
+    KC_CAPS , LCTL(KC_Z) , LCTL(KC_X), LCTL(KC_C) , LCTL(KC_V) , _______,                KC_HOME  , KC_PGDN , KC_PGUP , KC_END   , XXXXXXX   , _______,  
 
-                                      KC_LGUI, LOWER   , MEH(KC_ENT),     SPCMOV , RAISE , TD(TD_ALT)
+                                      KC_MEH,LOWER, LGUI_T(KC_ENT),     SPCMOV , RAISE , TD(TD_ALT)
   ),
 
   
